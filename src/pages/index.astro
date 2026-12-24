@@ -1,16 +1,78 @@
 ---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import MovieCard from '../components/MovieCard.astro';
+import { loadMovies, loadSerials } from '../utils/csv';
+
+const movies = loadMovies().slice(0, 12);
+const serials = loadSerials().slice(0, 12);
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout title="WinkHD — Смотреть wink HD бесплатно | Фильмы и сериалы онлайн без рекламы">
+ <Header />
+
+ <main>
+ <!-- Hero -->
+ <section class="relative overflow-hidden bg-gradient-to-b from-cinema-900 to-cinema-950 py-20 text-center">
+ <div class="mx-auto max-w-4xl px-4">
+ <h1 class="text-4xl font-extrabold tracking-tight text-white md:text-6xl">
+ Смотреть <span class="text-cinema-accent">wink HD</span> бесплатно
+ </h1>
+ <p class="mx-auto mt-6 max-w-2xl text-lg text-gray-300">
+ Фильмы и сериалы онлайн без рекламы в HD качестве. Wink TV HD каталог с удобным поиском и кнопками просмотра на всех популярных площадках.
+ </p>
+ <div class="mt-8 flex flex-wrap justify-center gap-4">
+ <a href="/movies" class="rounded-lg bg-cinema-accent px-6 py-3 font-semibold text-white transition-colors hover:bg-cinema-accent-hover">
+ Фильмы
+ </a>
+ <a href="/serials" class="rounded-lg border border-cinema-700 px-6 py-3 font-semibold text-white transition-colors hover:border-white">
+ Сериалы
+ </a>
+ <a href="/special" class="rounded-lg bg-cinema-gold px-6 py-3 font-semibold text-black transition-colors hover:bg-yellow-400">
+ 🎁 Спецпредложение
+ </a>
+ </div>
+ </div>
+ </section>
+
+ <!-- Movies -->
+ <section class="mx-auto max-w-7xl px-4 py-16">
+ <div class="mb-8 flex items-end justify-between">
+ <h2 class="text-2xl font-bold text-white">Популярные фильмы</h2>
+ <a href="/movies" class="text-sm text-cinema-accent hover:underline">Все фильмы →</a>
+ </div>
+ <div class="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
+ {movies.map((m) => (
+ <MovieCard {...m} type="movie" />
+ ))}
+ </div>
+ </section>
+
+ <!-- Serials -->
+ <section class="mx-auto max-w-7xl px-4 py-16">
+ <div class="mb-8 flex items-end justify-between">
+ <h2 class="text-2xl font-bold text-white">Популярные сериалы</h2>
+ <a href="/serials" class="text-sm text-cinema-accent hover:underline">Все сериалы →</a>
+ </div>
+ <div class="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
+ {serials.map((s) => (
+ <MovieCard {...s} type="serial" />
+ ))}
+ </div>
+ </section>
+
+ <!-- SEO Text -->
+ <section class="mx-auto max-w-4xl px-4 py-16 text-gray-400">
+ <h2 class="mb-4 text-xl font-semibold text-white">Wink HD онлайн — фильмы без рекламы</h2>
+ <p class="mb-3">
+ На WinkHD вы найдёте обширный каталог фильмов и сериалов в HD качестве. Мы собрали контент со всех популярных площадок: Wink, Кинопоиск, Okko, IVI, Netflix, Apple TV+ и других. Каждая карточка содержит кнопки для быстрого перехода на платформу просмотра.
+ </p>
+ <p>
+ Смотрите wink тв HD бесплатно — удобный поиск, актуальные рейтинги Кинопоиска и IMDb, описания и постеры. Никакой рекламы, только контент.
+ </p>
+ </section>
+ </main>
+
+ <Footer />
+</BaseLayout>

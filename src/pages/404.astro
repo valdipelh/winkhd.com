@@ -1,0 +1,19 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<BaseLayout title="404 — Страница не найдена | WinkHD" description="Страница не найдена. Вернитесь на главную WinkHD.">
+  <Header />
+
+  <main class="flex flex-1 flex-col items-center justify-center px-4 py-24 text-center">
+    <h1 class="text-7xl font-extrabold text-cinema-accent">404</h1>
+    <p class="mt-4 text-xl text-gray-300">Страница не найдена</p>
+    <a href="/" class="mt-8 rounded-lg bg-cinema-accent px-6 py-3 font-semibold text-white transition-colors hover:bg-cinema-accent-hover">
+      На главную
+    </a>
+  </main>
+
+  <Footer />
+</BaseLayout>

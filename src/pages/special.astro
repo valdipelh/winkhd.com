@@ -1,0 +1,71 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<BaseLayout title="Спецпредложение — 3 дня бесплатно на SakhTV | WinkHD" description="Получите 3 дня бесплатного доступа к SakhTV без банковской карты. Фильмы и сериалы в HD без рекламы. Промокод leto2025 для новых пользователей.">
+  <Header />
+
+  <main class="mx-auto max-w-3xl px-4 py-16">
+    <h1 class="text-3xl font-bold text-white md:text-4xl">🎁 Спецпредложение: SakhTV бесплатно</h1>
+    <p class="mt-4 text-lg text-gray-300">
+      Получите полный доступ к онлайн-кинотеатру SakhTV без рекламы и без привязки банковской карты.
+    </p>
+
+    <div class="mt-10 rounded-2xl border border-cinema-accent/30 bg-cinema-900 p-8">
+      <h2 class="text-2xl font-bold text-white">3 дня бесплатно через Telegram-бота</h2>
+      <p class="mt-3 text-gray-300">
+        Самый простой способ. Карта не нужна.
+      </p>
+      <ol class="mt-6 space-y-4 text-gray-300">
+        <li class="flex gap-3">
+          <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-cinema-accent text-sm font-bold text-white">1</span>
+          <span>Зарегистрируйтесь на <a href="https://sakhtv.club" target="_blank" rel="noopener noreferrer" class="text-cinema-accent hover:underline">sakhtv.club</a> — e-mail + пароль, 30 секунд.</span>
+        </li>
+        <li class="flex gap-3">
+          <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-cinema-accent text-sm font-bold text-white">2</span>
+          <span>Подтвердите e-mail по ссылке из письма.</span>
+        </li>
+        <li class="flex gap-3">
+          <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-cinema-accent text-sm font-bold text-white">3</span>
+          <span>Подключите Telegram-бота SakhTV — бот выдаёт <strong>3 дня полного доступа бесплатно</strong>.</span>
+        </li>
+      </ol>
+      <a
+        href="https://sakhtv.club"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="mt-8 inline-block rounded-lg bg-cinema-accent px-6 py-3 font-semibold text-white transition-colors hover:bg-cinema-accent-hover"
+      >
+        Зарегистрироваться на SakhTV
+      </a>
+    </div>
+
+    <div class="mt-8 rounded-2xl border border-cinema-gold/30 bg-cinema-900 p-8">
+      <h2 class="text-xl font-bold text-white">Промокод на бесплатный месяц</h2>
+      <p class="mt-3 text-gray-300">
+        Для новых пользователей периодически появляются промокоды. Один из известных:
+      </p>
+      <div class="mt-4 inline-block rounded-lg border border-dashed border-cinema-gold bg-cinema-950 px-6 py-3 font-mono text-lg font-bold text-cinema-gold">
+        leto2025
+      </div>
+      <p class="mt-4 text-sm text-gray-400">
+        Введите код в личном кабинете SakhTV → раздел «Промокод». Если код не сработал — лимит исчерпан, ищите свежие коды в официальных каналах SakhTV.
+      </p>
+    </div>
+
+    <div class="mt-10 text-gray-400">
+      <h3 class="mb-3 text-lg font-semibold text-white">Что входит в подписку</h3>
+      <ul class="space-y-2 text-sm">
+        <li>✅ Новинки кино и сериалы, включая зарубежные релизы</li>
+        <li>✅ Каталог в HD/Full HD, на отдельных позициях 4K</li>
+        <li>✅ Без рекламы, без VPN</li>
+        <li>✅ Веб-версия, Android-приложение, Smart TV</li>
+        <li>✅ Цена от 0 до 300 ₽/мес (vs 499–899 ₽ у официальных сервисов)</li>
+      </ul>
+    </div>
+  </main>
+
+  <Footer />
+</BaseLayout>

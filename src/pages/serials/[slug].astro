@@ -1,0 +1,94 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import { loadSerials } from '../../utils/csv';
+import { platforms, getPlatformUrl } from '../../utils/platforms';
+
+export async function getStaticPaths() {
+ const serials = loadSerials();
+ return serials.map((s) => ({ params: { slug: s.slug }, props: { serial: s } }));
+}
+
+const { serial } = Astro.props;
+const validPoster = serial.poster.startsWith('http');
+const validBackdrop = serial.backdrop.startsWith('http');
+const title = `${serial.ruTitle || serial.originTitle} — Смотреть wink HD бесплатно | WinkHD`;
+const description = serial.overview
+ ? `${serial.overview.slice(0, 160)}...`
+ : `Смотреть ${serial.ruTitle || serial.originTitle} онлайн в HD качестве без рекламы на WinkHD.`;
+---
+
+<BaseLayout title={title} description={description} image={validPoster ? serial.poster : undefined}>
+ <Header />
+
+ <main>
+ {validBackdrop && (
+ <div class="relative h-64 w-full overflow-hidden md:h-96">
+ <img src={serial.backdrop} alt={serial.ruTitle} class="h-full w-full object-cover opacity-40" width="960" height="540" />
+ <div class="absolute inset-0 bg-gradient-to-t from-cinema-950 via-cinema-950/60 to-transparent" />
+ </div>
+ )}
+
+ <section class="mx-auto max-w-5xl px-4 py-12">
+ <div class="flex flex-col gap-8 md:flex-row">
+ {validPoster && (
+ <img src={serial.poster} alt={serial.ruTitle} class="w-48 shrink-0 rounded-xl shadow-2xl md:w-64" width="396" height="594" />
+ )}
+
+ <div class="flex-1">
+ <h1 class="text-3xl font-bold text-white md:text-4xl">{serial.ruTitle || serial.originTitle}</h1>
+ {serial.originTitle && serial.originTitle !== serial.ruTitle && (
+ <p class="mt-1 text-lg text-gray-400">{serial.originTitle}</p>
+ )}
+
+ <div class="mt-4 flex flex-wrap gap-4 text-sm text-gray-300">
+ {serial.year && <span class="rounded bg-cinema-800 px-2 py-1">{serial.year}</span>}
+ {serial.kpRating && <span class="rounded bg-cinema-gold px-2 py-1 font-bold text-black">КП {serial.kpRating}</span>}
+ {serial.imdbRating && <span class="rounded bg-cinema-700 px-2 py-1">IMDb {serial.imdbRating}</span>}
+ </div>
+
+ {serial.overview && (
+ <p class="mt-6 leading-relaxed text-gray-300">{serial.overview}</p>
+ )}
+
+ <!-- Platform Buttons -->
+ <div class="mt-8">
+ <h2 class="mb-4 text-lg font-semibold text-white">Где смотреть</h2>
+ <div class="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4">
+ {platforms.map((p) => (
+ <a
+ href={getPlatformUrl(p, serial.kpId, serial.imdbId)}
+ target="_blank"
+ rel="noopener noreferrer"
+ class="flex items-center gap-2 rounded-lg border border-cinema-700 bg-cinema-900 px-3 py-2 transition-colors hover:border-cinema-accent hover:bg-cinema-800"
+ >
+ <img src={p.logo} alt={p.name} class="h-6 w-6 object-contain" width="24" height="24" />
+ <span class="text-xs font-medium text-gray-200">{p.name}</span>
+ </a>
+ ))}
+ </div>
+ </div>
+
+ <!-- SakhTV Special Offer -->
+ <div class="mt-10 rounded-xl border border-cinema-accent/30 bg-gradient-to-r from-cinema-900 to-cinema-800 p-6">
+ <h3 class="text-lg font-bold text-white">🎁 Спецпредложение: 3 дня бесплатно на SakhTV</h3>
+ <p class="mt-2 text-sm text-gray-300">
+ Зарегистрируйтесь на sakhtv.club и подключите Telegram-бота — получите 3 дня полного доступа без банковской карты. Фильмы и сериалы в HD без рекламы.
+ </p>
+ <a
+ href="https://sakhtv.club"
+ target="_blank"
+ rel="noopener noreferrer"
+ class="mt-4 inline-block rounded-lg bg-cinema-accent px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-cinema-accent-hover"
+ >
+ Получить 3 дня бесплатно
+ </a>
+ </div>
+ </div>
+ </div>
+ </section>
+ </main>
+
+ <Footer />
+</BaseLayout>

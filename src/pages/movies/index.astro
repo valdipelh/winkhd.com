@@ -1,0 +1,36 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import MovieCard from '../../components/MovieCard.astro';
+import { loadMovies } from '../../utils/csv';
+
+const movies = loadMovies();
+const PAGE_SIZE = 48;
+const displayMovies = movies.slice(0, PAGE_SIZE);
+---
+
+<BaseLayout title="Фильмы — Смотреть wink HD бесплатно | WinkHD" description="Каталог фильмов в HD качестве. Смотреть wink HD онлайн без рекламы. Все площадки для просмотра в одном месте.">
+ <Header />
+
+ <main class="mx-auto max-w-7xl px-4 py-12">
+ <h1 class="mb-8 text-3xl font-bold text-white">Фильмы</h1>
+ <p class="mb-10 max-w-2xl text-gray-400">
+ Смотрите фильмы wink HD бесплатно онлайн. Более {movies.length} фильмов с рейтингами Кинопоиска и IMDb, кнопками просмотра на всех площадках.
+ </p>
+
+ <div class="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
+ {displayMovies.map((m) => (
+ <MovieCard {...m} type="movie" />
+ ))}
+ </div>
+
+ {movies.length > PAGE_SIZE && (
+ <p class="mt-10 text-center text-sm text-gray-500">
+ Показано {PAGE_SIZE} из {movies.length} фильмов. Используйте поиск для навигации.
+ </p>
+ )}
+ </main>
+
+ <Footer />
+</BaseLayout>

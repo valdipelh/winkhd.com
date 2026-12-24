@@ -1,0 +1,63 @@
+---
+import { platforms, getPlatformUrl } from '../utils/platforms';
+
+interface Props {
+ id: string;
+ slug: string;
+ ruTitle: string;
+ originTitle: string;
+ kpId: string;
+ kpRating: string;
+ imdbId?: string;
+ imdbRating: string;
+ poster: string;
+ year: string;
+ type: 'movie' | 'serial';
+}
+
+const { id, slug, ruTitle, originTitle, kpId, kpRating, imdbId = '', imdbRating, poster, year, type } = Astro.props;
+const detailPath = type === 'movie' ? `/movies/${slug}/` : `/serials/${slug}/`;
+const validPoster = poster.startsWith('http');
+---
+
+<article class="group relative flex flex-col overflow-hidden rounded-xl bg-cinema-900 transition-transform hover:-translate-y-1">
+ <a href={detailPath} class="relative block aspect-[2/3] overflow-hidden">
+  {validPoster
+   ? <img src={poster} alt={ruTitle} loading="lazy" width="396" height="594"
+        class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105" />
+   : <div class="flex h-full w-full items-center justify-center bg-cinema-800 text-4xl">🎬</div>}
+
+  <div class="absolute left-2 top-2 rounded-md bg-cinema-gold px-2 py-0.5 text-xs font-bold text-black">
+   {kpRating ? `${kpRating}` : '—'}
+  </div>
+  <div class="absolute right-2 top-2 rounded-md bg-cinema-950/80 px-2 py-0.5 text-xs font-medium text-gray-300">
+   {year || '...'}
+  </div>
+ </a>
+
+ <div class="flex flex-1 flex-col p-3">
+  <a href={detailPath} class="line-clamp-2 text-sm font-semibold text-white hover:underline">
+   {ruTitle || originTitle}
+  </a>
+  {originTitle && originTitle !== ruTitle && (
+   <span class="mt-0.5 text-xs text-gray-500">{originTitle}</span>
+  )}
+  <div class="mt-1 flex items-center gap-3 text-xs text-gray-400">
+   {imdbRating && <span>IMDb {imdbRating}</span>}
+  </div>
+
+  <div class="mt-3 flex flex-wrap gap-1.5" aria-label="Площадки для просмотра">
+   {platforms.slice(0, 4).map((p) => (
+    <a
+     href={getPlatformUrl(p, kpId, imdbId)}
+     target="_blank"
+     rel="noopener noreferrer"
+     title={`Смотреть на ${p.name}`}
+     class="flex h-7 w-7 items-center justify-center overflow-hidden rounded-md bg-cinema-800 transition-colors hover:bg-cinema-700"
+    >
+     <img src={p.logo} alt={p.name} class="h-7 w-7 object-contain p-0.5" loading="lazy" width="28" height="28" />
+    </a>
+   ))}
+  </div>
+ </div>
+</article>
