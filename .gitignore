@@ -59,3 +59,8 @@ Thumbs.db
 .vscode/
 *.sublime-project
 *.sublime-workspace
+
+# Данные каталога — не коммитить, подкладываются при сборке/деплое
+/src/data/movies.csv
+/src/data/serials.csv
+/src/data/collections.csv
